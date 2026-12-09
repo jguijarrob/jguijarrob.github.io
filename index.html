@@ -17,23 +17,6 @@
   <main>
     <p id="error" class="error" hidden></p>
 
-    <section class="controls" aria-label="Filters">
-      <div class="control">
-        <span class="control-label">Year</span>
-        <div class="segmented" role="group" aria-label="Year">
-          <button type="button" data-group="year" data-value="all" aria-pressed="true">All years</button>
-          <button type="button" data-group="year" data-value="2024" aria-pressed="false">2024</button>
-          <button type="button" data-group="year" data-value="2025" aria-pressed="false">2025</button>
-        </div>
-      </div>
-      <div class="control">
-        <span class="control-label">Catches counted</span>
-        <div class="segmented" role="group" aria-label="Catches counted">
-          <button type="button" data-group="basis" data-value="confirmed" aria-pressed="true">Confirmed only</button>
-          <button type="button" data-group="basis" data-value="all" aria-pressed="false">All alerts</button>
-        </div>
-      </div>
-    </section>
 
     <section class="cards" id="cards" aria-label="Key figures"></section>
 
@@ -41,7 +24,7 @@
       <h2 id="h-numbers">My numbers</h2>
       <div class="table-wrap">
         <table id="numbers">
-          <thead id="numbers-head"></thead>
+          <thead><tr><th scope="col"></th><th scope="col">2024</th><th scope="col">2025</th></tr></thead>
           <tbody id="numbers-body"></tbody>
         </table>
       </div>
@@ -50,36 +33,36 @@
 
     <section class="charts">
       <article class="panel">
-        <h2 id="t-failures">Failures per year: caught and missed</h2>
+        <h2>Failures per year: caught and missed</h2>
         <p class="sub">Caught = planned repair after a PumpWatch alert</p>
         <ul class="legend" id="legend-failures"></ul>
         <div class="chart" id="chart-failures"></div>
       </article>
 
       <article class="panel">
-        <h2 id="t-evc">Money saved for the plant (EVC)</h2>
-        <p class="sub" id="s-evc">Catches × €20,000 saved, minus false alarms × €800</p>
+        <h2>Money saved for the plant (EVC)</h2>
+        <p class="sub">Catches × €20,000 saved, minus false alarms × €800</p>
         <ul class="legend" id="legend-evc"></ul>
         <div class="chart" id="chart-evc"></div>
       </article>
 
       <article class="panel">
         <h2>What each contract would cost the plant</h2>
-        <p class="sub" id="s-contracts"></p>
+        <p class="sub">Confirmed catches only; the Model 4 invoice for 2025 leaves out the catches pending confirmation</p>
         <ul class="legend" id="legend-contracts"></ul>
         <div class="chart" id="chart-contracts"></div>
       </article>
 
       <article class="panel">
         <h2>Where it happens: events by plant area</h2>
-        <p class="sub" id="s-areas">Catches and unplanned failures</p>
+        <p class="sub">Catches and unplanned failures, 2024-2025</p>
         <ul class="legend" id="legend-areas"></ul>
         <div class="chart" id="chart-areas"></div>
       </article>
 
       <article class="panel wide">
         <h2>Events per quarter</h2>
-        <p class="sub" id="s-timeline">Unplanned failures, catches and false alarms</p>
+        <p class="sub">Unplanned failures, catches and false alarms</p>
         <ul class="legend" id="legend-timeline"></ul>
         <div class="chart" id="chart-timeline"></div>
       </article>
