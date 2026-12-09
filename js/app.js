@@ -5,6 +5,7 @@
   const { YEARS, parseCSV, cleanPumps, cleanLog, computeNumbers, computeQuarters } = PumpWatch;
   const C = { blue: "#257de0", orange: "#f47230", aqua: "#00b894", navy: "#1f4e8c", light: "#9db8d9" };
 
+  const INVOICE_YEAR = 2025;
   const eur = (n) => "€" + Math.round(n).toLocaleString("en-US");
   const eurAxis = (n) => "€" + n / 1000 + "k";
   const eurLabel = (n, compact) =>
@@ -127,27 +128,18 @@
 
   /* ---------- invoice tab ---------- */
   function setupInvoice(events, byYear) {
-    const select = $("invoice-year");
-    select.innerHTML = YEARS.map((y) => `<option value="${y}">${y}</option>`).join("");
-    select.value = String(YEARS[YEARS.length - 1]);
-    let current;
-
-    function show() {
-      current = Invoice.build(Number(select.value), events, byYear);
-      $("invoice-paper").innerHTML = Invoice.toSVG(current.ops);
-    }
-    select.addEventListener("change", show);
+    const invoice = Invoice.build(INVOICE_YEAR, events, byYear);
+    $("invoice-paper").innerHTML = Invoice.toSVG(invoice.ops);
     $("invoice-download").addEventListener("click", () => {
-      const url = URL.createObjectURL(Invoice.pdfBlob(current));
+      const url = URL.createObjectURL(Invoice.pdfBlob(invoice));
       const a = document.createElement("a");
       a.href = url;
-      a.download = current.fileName;
+      a.download = invoice.fileName;
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
-    show();
   }
 
   function setupTabs(onDashboard) {

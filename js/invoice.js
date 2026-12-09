@@ -11,7 +11,7 @@
 })(typeof self !== "undefined" ? self : this, function (PumpWatch) {
   "use strict";
 
-  const VAT_RATE = 0.21; // fictitious Spanish VAT
+  const VAT_RATE = 0.21; // shown as a reminder only, never added
   const PAYMENT_DAYS = 30;
   const NAVY = "#1f4e8c", INK = "#191919", GREY = "#666666", LINE = "#d9d9d9", SOFT = "#f3f6fa", PEACH = "#fdeee4", WHITE = "#ffffff";
   const SIGNATURE = [[124.0, 241.0], [124.6, 242.0], [125.2, 242.8], [125.7, 243.6], [126.3, 244.1], [126.9, 244.4], [127.5, 244.4], [128.0, 244.2], [128.6, 243.6], [129.2, 242.9], [129.8, 241.9], [130.4, 240.7], [130.9, 239.5], [131.5, 238.2], [132.1, 237.0], [132.7, 235.9], [133.2, 235.0], [133.8, 234.2], [134.4, 233.7], [135.0, 233.5], [135.6, 233.6], [136.1, 234.0], [136.7, 234.6], [137.3, 235.4], [137.9, 236.4], [138.4, 237.5], [139.0, 238.7], [139.6, 239.8], [140.2, 240.9], [140.8, 241.8], [141.3, 242.6], [141.9, 243.2], [142.5, 243.5], [143.1, 243.6], [143.6, 243.4], [144.2, 243.1], [144.8, 242.6], [145.4, 242.0], [146.0, 241.3], [146.5, 240.6], [147.1, 239.9], [147.7, 239.3], [148.3, 238.8], [148.8, 238.6], [149.4, 238.5], [150.0, 238.6], [150.6, 239.0], [151.2, 239.5], [151.7, 240.2], [152.3, 241.1], [152.9, 242.1], [153.5, 243.1], [154.0, 244.1], [154.6, 245.0], [155.2, 245.8], [155.8, 246.5], [156.4, 247.0], [156.9, 247.3], [157.5, 247.4], [158.1, 247.2], [158.7, 246.9], [159.2, 246.3], [159.8, 245.6], [160.4, 244.8], [161.0, 244.0], [161.6, 243.1], [162.1, 242.2], [162.7, 241.4], [163.3, 240.7], [163.9, 240.2], [164.4, 239.8], [165.0, 239.6], [165.6, 239.6], [166.2, 239.7], [166.8, 240.0], [167.3, 240.3], [167.9, 240.7], [168.5, 241.2], [169.1, 241.7], [169.6, 242.1], [170.2, 242.4], [170.8, 242.6], [171.4, 242.6], [172.0, 242.6], [172.5, 242.3], [173.1, 241.9], [173.7, 241.4], [174.3, 240.8], [174.8, 240.1], [175.4, 239.3], [176.0, 238.6]];
@@ -36,8 +36,7 @@
       if (ids.length) lines.push({ desc: `Q${q} ${year} - failures caught and confirmed`, ids, qty: ids.length });
     }
     const net = lines.reduce((s, l) => s + l.qty, 0) * price;
-    const vat = net * VAT_RATE;
-    const total = net + vat;
+    const total = net; // the final amount is the invoice of the exercise: VAT is mentioned, not added
     const pending = byYear[year].pending;
     const pendingNet = pending * price;
 
@@ -100,11 +99,12 @@
     // totals
     text(130, ye + 4, "Subtotal (net)", 9);
     text(R - 3, ye + 4, amount(net), 9, false, "r");
-    text(130, ye + 10, `VAT ${Math.round(VAT_RATE * 100)} %`, 9);
-    text(R - 3, ye + 10, amount(vat), 9, false, "r");
+    text(130, ye + 10, "VAT", 9);
+    text(R - 3, ye + 10, "not added", 9, false, "r", GREY);
     rect(126, ye + 14, 66, 10, NAVY);
     text(130, ye + 20.6, "TOTAL DUE (EUR)", 9.5, true, "l", WHITE);
     text(R - 3, ye + 20.6, amount(total), 10.5, true, "r", WHITE);
+    text(R, ye + 28.5, `VAT (${Math.round(VAT_RATE * 100)} % if applicable) is not included in this total.`, 7.5, false, "r", GREY);
 
     // catches not invoiced yet
     if (pending) {
@@ -126,8 +126,8 @@
     text(120, 228, "SIGNED FOR PUMPWATCH S.L.", 7.5, true, "l", GREY);
     ops.push({ t: "path", pts: SIGNATURE, w: 0.5, color: NAVY });
     line(120, 249, R, 249, 0.3, INK);
-    text(120, 254, "Elena Marsh", 9.5, true);
-    text(120, 259, "Head of Finance, PumpWatch S.L.", 8.5);
+    text(120, 254, "Jaime Guijarro", 9.5, true);
+    text(120, 259, "Authorised signatory, PumpWatch S.L.", 8.5);
     text(120, 264, "Madrid, " + isoDate(issue), 8.5, false, "l", GREY);
 
     // footer
@@ -135,7 +135,7 @@
     text(L, 287, "PumpWatch S.L.  |  Madrid, Spain  |  Fictitious invoice for an academic case study. Not a real tax document.", 7, false, "l", GREY);
     text(R, 287, "Page 1 of 1", 7, false, "r", GREY);
 
-    return { number, net, vat, total, lines, pending, ops, fileName: `PumpWatch_Invoice_${year}.pdf` };
+    return { number, net, total, lines, pending, ops, fileName: `PumpWatch_Invoice_${year}.pdf` };
   }
 
   /* ---------- SVG preview ---------- */

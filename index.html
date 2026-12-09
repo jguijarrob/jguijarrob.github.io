@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PumpWatch · Plant dashboard 2024-2025</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <header class="page-header">
@@ -77,18 +77,16 @@
 
     <div id="tab-invoice" role="tabpanel" aria-labelledby="tab-btn-invoice" hidden>
       <div class="invoice-bar">
-        <label for="invoice-year">Invoice for the year</label>
-        <select id="invoice-year"></select>
         <button class="download" id="invoice-download" type="button">Download PDF</button>
-        <span class="note">Fictitious Model 4 invoice: confirmed catches &times; &euro;6,000 plus 21 % VAT.</span>
+        <span class="note">Fictitious Model 4 invoice for 2025: confirmed catches &times; &euro;6,000. VAT is mentioned but not added.</span>
       </div>
       <div class="paper" id="invoice-paper"></div>
     </div>
   </main>
 
-  <script src="js/analysis.js"></script>
-  <script src="js/charts.js"></script>
-  <script src="js/invoice.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/analysis.js?v=3"></script>
+  <script src="js/charts.js?v=3"></script>
+  <script src="js/invoice.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>
