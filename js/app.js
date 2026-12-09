@@ -125,6 +125,46 @@
     });
   }
 
+  /* ---------- invoice tab ---------- */
+  function setupInvoice(events, byYear) {
+    const select = $("invoice-year");
+    select.innerHTML = YEARS.map((y) => `<option value="${y}">${y}</option>`).join("");
+    select.value = String(YEARS[YEARS.length - 1]);
+    let current;
+
+    function show() {
+      current = Invoice.build(Number(select.value), events, byYear);
+      $("invoice-paper").innerHTML = Invoice.toSVG(current.ops);
+    }
+    select.addEventListener("change", show);
+    $("invoice-download").addEventListener("click", () => {
+      const url = URL.createObjectURL(Invoice.pdfBlob(current));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = current.fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    show();
+  }
+
+  function setupTabs(onDashboard) {
+    const names = ["dashboard", "invoice"];
+    names.forEach((name) => {
+      $("tab-btn-" + name).addEventListener("click", () => {
+        names.forEach((n) => {
+          const on = n === name;
+          $("tab-" + n).hidden = !on;
+          $("tab-btn-" + n).classList.toggle("active", on);
+          $("tab-btn-" + n).setAttribute("aria-selected", String(on));
+        });
+        if (name === "dashboard") onDashboard();
+      });
+    });
+  }
+
   /* ---------- start ---------- */
   async function main() {
     try {
@@ -143,10 +183,13 @@
       Charts.legend($("legend-timeline"), specs.timeline);
       drawCharts(specs);
 
+      setupInvoice(events, byYear);
+      setupTabs(() => drawCharts(specs));
+
       let timer;
       window.addEventListener("resize", () => {
         clearTimeout(timer);
-        timer = setTimeout(() => drawCharts(specs), 150);
+        timer = setTimeout(() => { if (!$("tab-dashboard").hidden) drawCharts(specs); }, 150);
       });
       document.body.classList.add("ready");
     } catch (err) {
