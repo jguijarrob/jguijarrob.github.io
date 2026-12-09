@@ -1,0 +1,62 @@
+pump_id,area,install_date,status,replaced_by,operating_hours_2024,operating_hours_2025
+P-001,Intake,2020-09-01,active,,7443,7854
+P-002,Filtration,2015-10-01,active,,8525,7410
+P-003,Pumping station A,2018-10-01,active,,8472,8339
+P-004,Pumping station B,2021-08-01,active,,8321,8205
+P-005,Sludge treatment,2021-02-01,active,,7691,7205
+P-006,Intake,2013-08-01,active,,7426,7788
+P-007,Filtration,2017-04-01,active,,7223,8204
+P-008,Pumping station A,2017-06-01,active,,8013,7715
+P-009,Pumping station B,2013-12-01,active,,7970,8251
+P-010,Sludge treatment,2020-09-01,active,,7897,7383
+P-011,Intake,2019-03-01,active,,7798,7789
+P-012,Filtration,2016-01-01,active,,8520,8382
+P-013,Pumping station A,2019-07-01,active,,7955,7944
+P-014,Pumping station B,2021-09-01,active,,7385,8016
+P-015,Sludge treatment,2018-09-01,active,,8220,7438
+P-016,Intake,2018-09-01,active,,8429,8205
+P-017,Filtration,2021-08-01,active,,7729,8060
+P-018,Pumping station A,2012-10-01,active,,8250,8260
+P-019,Pumping station B,2012-12-01,active,,7659,7464
+P-020,Sludge treatment,2013-12-01,active,,8271,8573
+P-021,Intake,2019-03-01,active,,8474,8079
+P-022,Filtration,2013-11-01,active,,8187,7668
+P-023,Pumping station A,2019-12-01,active,,8135,8580
+P-024,Pumping station B,2020-07-01,active,,8317,7714
+P-025,Sludge treatment,2020-11-01,active,,8571,7830
+P-026,Intake,2018-07-01,active,,8227,8180
+P-027,Filtration,2016-01-01,active,,7614,7802
+P-028,Pumping station A,2021-08-01,active,,7267,7506
+P-029,Pumping station B,2017-04-01,active,,8270,8202
+P-030,Sludge treatment,2019-09-01,active,,7732,8194
+P-031,Intake,2020-11-01,active,,8218,8089
+P-032,Filtration,2017-08-01,active,,7268,7794
+P-033,Pumping station A,2020-05-01,active,,7401,8097
+P-034,Pumping station B,2018-12-01,active,,8127,7574
+P-035,Sludge treatment,2016-08-01,active,,8181,7331
+P-036,Intake,2015-12-01,active,,7958,7397
+P-037,Filtration,2012-02-01,replaced 2025-06-15,P-061,8042,3730
+P-038,Pumping station A,2021-09-01,active,,7200,8124
+P-039,Pumping station B,2015-04-01,active,,7370,8449
+P-040,Sludge treatment,2012-09-01,active,,7447,8471
+P-041,Intake,2017-03-01,active,,7749,8569
+P-042,Filtration,2021-10-01,active,,7210,7841
+P-043,Pumping station A,2020-04-01,active,,8207,7476
+P-044,Pumping station B,2014-10-01,active,,8168,8404
+P-045,Sludge treatment,2013-07-01,active,,8233,7795
+P-046,Intake,2014-10-01,active,,8569,7527
+P-047,Filtration,2018-07-01,active,,7826,8239
+P-048,Pumping station A,2015-07-01,active,,7504,8265
+P-049,Pumping station B,2018-02-01,active,,7228,7417
+P-050,Sludge treatment,2017-01-01,active,,7305,7910
+P-051,Intake,2019-06-01,active,,7252,8245
+P-052,Filtration,2019-06-01,active,,8598,7821
+P-053,Pumping station A,2019-10-01,active,,7448,8219
+P-054,Pumping station B,2014-10-01,active,,8466,7549
+P-055,Sludge treatment,2018-10-01,active,,8264,7623
+P-056,Intake,2021-04-01,active,,7888,8139
+P-057,Filtration,2020-07-01,active,,8589,7342
+P-058,Pumping station A,2014-01-01,active,,7269,7600
+P-059,Pumping station B,2012-08-01,active,,8527,8315
+P-060,Sludge treatment,2019-12-01,active,,8512,7586
+P-061,Pumping station A,2025-06-15,active (replaces P-037),,0,4647

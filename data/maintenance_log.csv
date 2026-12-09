@@ -1,0 +1,62 @@
+event_id,date,pump_id,event_type,pumpwatch_alert,technician_confirmed,cost,note
+E0001,2024-01-03,P7,false_alarm_check,yes,no,800,no wear found
+E0002,2024-01-11,P-009,planned_repair,yes,yes,5000,bearing wear measured
+E0003,2024-02-10,P-025,planned_repair,yes,yes,5000,bearing wear measured
+E0004,2024-02-18,P-055,false_alarm_check,yes,no,800,no wear found
+E0005,2024-03-02,p-012,false_alarm_check,yes,no,800,no wear found
+E0006,2024-03-11,P-011,planned_repair,yes,yes,5000,bearing wear measured
+E0007,2024-04-05,P-025,planned_repair,yes,yes,5,bearing wear measured
+E0008,,P-015,false_alarm_check,yes,no,800,no wear found
+E0009,2024-04-21,P-051,planned_repair,yes,yes,5000,bearing wear measured
+E0010,2024-05-14,P-07 ,unplanned_failure,no,,25000,"emergency repair, line stopped"
+E0011,2024-05-19,P-028,planned_repair,yes,yes,5000,bearing wear measured
+E0012,2024-05-20,P-053,false_alarm_check,yes,no,800,no wear found
+E0013,2024-06-05,P-012,planned_repair,yes,yes,5000,bearing wear measured
+E0014,2024-06-15,P-034,false_alarm_check,yes,no,800,no wear found
+E0015,2024-06-25,P-012,planned_repair,yes,yes,5000,bearing wear measured
+E0016,2024-07-31,P012,unplanned_failure,no,,25,"emergency repair, line stopped"
+E0017,2024-08-20,P-042,false_alarm_check,yes,no,800,no wear found
+E0018,2024-08-27,P-012,false_alarm_check,yes,no,800,no wear found
+E0019,2024-09-03,P-029,false_alarm_check,yes,no,800,no wear found
+E0020,2024-09-11,P-050,unplanned_failure,no,,25000,"emergency repair, line stopped"
+E0021,2024-09-21,P-058,planned_repair,yes,yes,5000,bearing wear measured
+E0022,2024-09-25,P-4,false_alarm_check,yes,no,800,no wear found
+E0023,2024-09-29,P-027,planned_repair,yes,yes,5000,bearing wear measured
+E0024,2024-11-26,P-034,planned_repair,yes,yes,5000,bearing wear measured
+E0025,2024-12-04,P-055,planned_repair,yes,yes,5,bearing wear measured
+E0026,2025-01-12,P-020,false_alarm_check,yes,no,800,no wear found
+E0027,2025-01-31,P-049,planned_repair,yes,yes,5000,bearing wear measured
+E0028,2025-02-02,P-019,false_alarm_check,yes,no,800,no wear found
+E0029,2025-02-02,P-001,false_alarm_check,yes,no,800,no wear found
+E0030,2025-02-19,P-016,false_alarm_check,yes,no,800,no wear found
+E0031,2025-02-21,P-051,planned_repair,yes,yes,5000,bearing wear measured
+E0032,2025-02-24,P-044,planned_repair,yes,,5000,repaired after alert
+E0033,2025-02-26,P-040,planned_repair,yes,,5000,repaired after alert
+E0034,,P-007,false_alarm_check,yes,no,800,no wear found
+E0035,2025-03-04,P-037,planned_repair,yes,yes,5000,bearing wear measured
+E0036,2025-03-22,P-023,planned_repair,yes,,5000,repaired after alert
+E0037,2025-04-05,P-042,unplanned_failure,no,,25000,"emergency repair, line stopped"
+E0038,2025-04-05,P-042,unplanned_failure,no,,25000,"emergency repair, line stopped"
+E0039,2025-04-20,P-037,planned_repair,yes,yes,5,bearing wear measured
+E0040,2025-05-12,P-027,false_alarm_check,yes,no,800,no wear found
+E0041,2025-05-14,P-017,false_alarm_check,yes,no,800,no wear found
+E0042,2025-05-16,P-007,planned_repair,yes,yes,5000,bearing wear measured
+E0043,2025-05-18,P-043,planned_repair,yes,yes,5000,bearing wear measured
+E0044,2025-05-22,P-038,unplanned_failure,no,,25000,"emergency repair, line stopped"
+E0045,2025-05-24,P-036,planned_repair,yes,no,5000,no visible wear; bearing replaced anyway
+E0046,2025-05-31,P-037,planned_repair,yes,yes,5000,bearing wear measured
+E0047,2025-06-11,P-011,false_alarm_check,yes,no,800,no wear found
+E0048,2025-06-19,P-027,planned_repair,yes,yes,5000,bearing wear measured
+E0049,2025-07-02,P-047,unplanned_failure,no,,25000,"emergency repair, line stopped"
+E0050,2025-07-30,P-056,false_alarm_check,yes,no,800,no wear found
+E0051,2025-08-12,P-011,planned_repair,yes,yes,5000,bearing wear measured
+E0052,2025-09-17,P-021,unplanned_failure,no,,25000,"emergency repair, line stopped"
+E0053,2025-09-22,P-061,false_alarm_check,yes,no,800,no wear found
+E0054,2025-10-03,P-014,planned_repair,yes,yes,5,bearing wear measured
+E0055,2025-10-07,P-051,planned_repair,yes,yes,5000,bearing wear measured
+E0056,2025-10-12,P-009,planned_repair,yes,yes,5000,bearing wear measured
+E0057,2025-10-15,P-044,planned_repair,yes,yes,5000,bearing wear measured
+E0058,2025-10-18,P-047,planned_repair,yes,yes,5000,bearing wear measured
+E0059,2025-10-21,P-051,planned_repair,yes,yes,5000,bearing wear measured
+E0060,2025-11-19,P-007,unplanned_failure,no,,25000,"emergency repair, line stopped"
+E0061,2025-12-10,P-012,planned_repair,yes,yes,5000,bearing wear measured

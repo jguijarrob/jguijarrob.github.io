@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PumpWatch · Plant dashboard 2024-2025</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>PumpWatch · Plant dashboard 2024-2025</h1>
+    <p>Source: pumps.csv + maintenance_log.csv (cleaned in the browser). Illustrative plant: 60 critical pumps,
+       unplanned failure €25,000, planned repair €5,000, false alarm €800.</p>
+  </header>
+
+  <main>
+    <p id="error" class="error" hidden></p>
+
+    <section class="cards" id="cards" aria-label="Key figures"></section>
+
+    <section class="panel" aria-labelledby="h-numbers">
+      <h2 id="h-numbers">My numbers</h2>
+      <div class="table-wrap">
+        <table id="numbers">
+          <thead><tr><th scope="col"></th><th scope="col">2024</th><th scope="col">2025</th></tr></thead>
+          <tbody id="numbers-body"></tbody>
+        </table>
+      </div>
+      <p class="note" id="invoice-note"></p>
+    </section>
+
+    <section class="charts">
+      <article class="panel">
+        <h2>Failures per year: caught and missed</h2>
+        <p class="sub">Caught = planned repair after a PumpWatch alert</p>
+        <ul class="legend" id="legend-failures"></ul>
+        <div class="chart" id="chart-failures"></div>
+      </article>
+
+      <article class="panel">
+        <h2>Money saved for the plant (EVC)</h2>
+        <p class="sub">Catches × €20,000 saved, minus false alarms × €800</p>
+        <ul class="legend" id="legend-evc"></ul>
+        <div class="chart" id="chart-evc"></div>
+      </article>
+
+      <article class="panel">
+        <h2>What each contract would cost the plant</h2>
+        <p class="sub">Confirmed catches only; the Model 4 invoice for 2025 leaves out the catches pending confirmation</p>
+        <ul class="legend" id="legend-contracts"></ul>
+        <div class="chart" id="chart-contracts"></div>
+      </article>
+
+      <article class="panel">
+        <h2>Where it happens: events by plant area</h2>
+        <p class="sub">Catches and unplanned failures, 2024-2025</p>
+        <ul class="legend" id="legend-areas"></ul>
+        <div class="chart" id="chart-areas"></div>
+      </article>
+
+      <article class="panel wide">
+        <h2>Events per quarter</h2>
+        <p class="sub">Unplanned failures, catches and false alarms</p>
+        <ul class="legend" id="legend-timeline"></ul>
+        <div class="chart" id="chart-timeline"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="js/analysis.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
