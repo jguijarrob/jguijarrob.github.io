@@ -133,6 +133,7 @@
         evcConfirmed,
         model2: nPumps * PRICE.perPump,
         model4: confirmed * PRICE.perCatch, // invoice: confirmed catches only
+        model4All: catches * PRICE.perCatch, // if every alert is counted
         model4Pending: pending * PRICE.perCatch, // waiting for the technician
         model5: PRICE.share * evcConfirmed,
       };
@@ -140,5 +141,25 @@
     return { nPumps, byYear };
   }
 
-  return { YEARS, PRICE, parseCSV, normId, cleanPumps, cleanLog, computeNumbers };
+  // the same counts, quarter by quarter (used when a single year is selected)
+  function computeQuarters(events) {
+    const out = [];
+    for (const year of YEARS) {
+      for (let quarter = 1; quarter <= 4; quarter++) {
+        const d = events.filter((e) => e.year === year && e.quarter === quarter);
+        const unplanned = d.filter((e) => e.type === "unplanned_failure").length;
+        const falseAlarms = d.filter((e) => e.type === "false_alarm_check").length;
+        const catches = d.filter((e) => e.isCatch).length;
+        const confirmed = d.filter((e) => e.isCatch && e.confirmed).length;
+        out.push({
+          year, quarter, unplanned, falseAlarms, catches, confirmed, pending: catches - confirmed,
+          evcAll: catches * PRICE.savingPerCatch - falseAlarms * PRICE.falseAlarm,
+          evcConfirmed: confirmed * PRICE.savingPerCatch - falseAlarms * PRICE.falseAlarm,
+        });
+      }
+    }
+    return out;
+  }
+
+  return { YEARS, PRICE, parseCSV, normId, cleanPumps, cleanLog, computeNumbers, computeQuarters };
 });

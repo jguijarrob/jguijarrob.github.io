@@ -1,6 +1,6 @@
 # PumpWatch · Plant dashboard (static web)
 
-Responsive dashboard for the plant manager. It reads `data/pumps.csv` and `data/maintenance_log.csv`,
+Responsive dashboard for the plant manager, with filters for the year (all, 2024, 2025) and for how catches are counted (confirmed by the technician only, or all alerts). It reads `data/pumps.csv` and `data/maintenance_log.csv`,
 cleans them in the browser and draws the charts. Plain HTML, CSS and JavaScript: no build step, no libraries.
 
 ## Run locally

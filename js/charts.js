@@ -14,13 +14,14 @@
     return node;
   }
 
-  function niceScale(max) {
+  function niceScale(max, integer) {
     if (max <= 0) return { step: 1, max: 1 };
     const raw = max / 5;
     const mag = Math.pow(10, Math.floor(Math.log10(raw)));
     const norm = raw / mag;
     const nice = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10;
-    const step = nice * mag;
+    let step = nice * mag;
+    if (integer) step = Math.max(1, Math.ceil(step)); // counts: whole-number ticks only
     return { step, max: step * Math.ceil(max / step - 1e-9) };
   }
 
@@ -60,7 +61,7 @@
     const totals = o.categories.map((_, i) =>
       o.stacked ? o.series.reduce((s, x) => s + x.values[i], 0) : Math.max(...o.series.map((x) => x.values[i]))
     );
-    const scale = niceScale(Math.max(...totals) * 1.05);
+    const scale = niceScale(Math.max(...totals) * 1.05, o.integer);
     const yOf = (v) => m.t + ph - (v / scale.max) * ph;
     grid(svg, m, pw, ph, scale, o.yFormat || String);
 
@@ -113,7 +114,7 @@
     const pw = w - m.l - m.r;
     const ph = h - m.t - m.b;
     const totals = o.categories.map((_, i) => o.series.reduce((s, x) => s + x.values[i], 0));
-    const scale = niceScale(Math.max(...totals) * 1.02);
+    const scale = niceScale(Math.max(...totals) * 1.02, true);
     const xOf = (v) => m.l + (v / scale.max) * pw;
 
     for (let v = 0; v <= scale.max + 1e-9; v += scale.step) {
