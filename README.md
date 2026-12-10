@@ -7,3 +7,8 @@ It shows the unplanned failures, false alarms, money saved for the plant (EVC), 
 An Invoice tab shows a fictitious Model 4 invoice for the selected year, which can be downloaded as a PDF.
 
 The data are cleaned in the browser before they are shown. Plain HTML, CSS and JavaScript, hosted on GitHub Pages.
+
+
+# ROI calculator · AI reception assistant for clinics
+
+A small static page for private clinics in Spain. The clinic types in its own numbers (professionals, lost bookings, revenue per appointment, errors) and gets the value the AI reception assistant creates for it (EVC), my cost to serve, and the price under three ways of charging plus my hybrid model, for a quiet, a normal and a bad year.
