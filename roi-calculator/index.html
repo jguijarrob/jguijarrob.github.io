@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ROI calculator · AI reception assistant for clinics</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <header class="page-header">
+    <h1>ROI calculator · AI reception assistant for clinics</h1>
+    <p>Type your clinic's numbers: you get the value the assistant creates for you (EVC) and the price under each way of charging.
+       The example is a private clinic in Spain with 4 professionals.</p>
+  </header>
+
+  <main>
+    <div class="layout">
+      <aside class="panel inputs" aria-labelledby="h-inputs">
+        <div class="inputs-head">
+          <h2 id="h-inputs">Your numbers</h2>
+          <button class="download" id="reset" type="button">Reset to the example</button>
+        </div>
+        <form id="form" onsubmit="return false"></form>
+      </aside>
+
+      <div class="results">
+        <section class="cards" id="cards" aria-label="Key figures"></section>
+
+        <section class="panel" aria-labelledby="h-table">
+          <h2 id="h-table">Three years, four ways to charge</h2>
+          <p class="sub">Value created for the clinic (EVC) and how it is split between the assistant's price and the clinic.</p>
+          <div class="table-wrap"><table id="result-table"></table></div>
+          <p class="note">Margin = price − my cost to serve. Client gains = EVC − price. Negative numbers are years in which that way of charging does not cover my cost.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="h-charts">
+          <h2 id="h-charts">Who gets what, in € per year</h2>
+          <p class="sub">Opt. 1 = per professional · Opt. 2 = per booking · Opt. 3 = share of recovered revenue.</p>
+          <ul class="legend" id="legend"></ul>
+          <div class="charts3">
+            <div><h3>Quiet year</h3><div class="chart" id="chart-quiet"></div></div>
+            <div><h3>Normal year</h3><div class="chart" id="chart-normal"></div></div>
+            <div><h3>Bad year</h3><div class="chart" id="chart-bad"></div></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="h-how">
+          <h2 id="h-how">How it is calculated</h2>
+          <ul class="how">
+            <li>Bookings recovered = lost bookings × % the assistant recovers.</li>
+            <li>EVC = bookings recovered × (revenue − direct cost per appointment) − errors × cost per error.</li>
+            <li>Floor = telephony + cloud, data and inference + support and maintenance + other.</li>
+            <li>Option 1 = price × professionals × 12. Option 2 = price × bookings recovered. Option 3 = share × revenue of the bookings recovered. My model = fixed part per professional + a fee per booking.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/charts.js"></script>
+  <script src="js/calc.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>
